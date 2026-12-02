@@ -51,8 +51,8 @@ function fixture() {
       return {}
     }
     if (args.includes('--query')) return snapshot(args.at(-1) === 'orca-session-enhance'
-      ? '1 container\n  2 container\n    4 button orca-session-enhance' : '')
-    if (args.at(-1) === '2') return snapshot('2 container\n  3 button 代理\n  4 button orca-session-enhance')
+      ? '1 container\n  2 container\n    4 button Session Enhance for Orca: orca-session-enhance' : '')
+    if (args.at(-1) === '2') return snapshot('2 container\n  3 button 代理\n  4 button Session Enhance for Orca: orca-session-enhance')
     return snapshot('1 container' + (state.panel === 'history' ?
       '\n  10 pop up button 会话历史主机：二号\n  11 text field (settable) 搜索会话, Value: 原有筛选' : ''))
   }

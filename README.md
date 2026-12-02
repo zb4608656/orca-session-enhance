@@ -4,10 +4,10 @@
 
 ## 安装
 
-在 Orca 的 **设置 → 插件** 中开启插件功能，然后用这条命令安装 v0.2.1。
+在 Orca 的 **设置 → 插件** 中开启插件功能，然后用这条命令安装 v0.2.2。
 
 ```sh
-orca plugin install zb4608656/orca-session-enhance@v0.2.1
+orca plugin install zb4608656/orca-session-enhance@v0.2.2
 ```
 
 核对发布者 `zb4608656` 和权限，按照 Orca 返回的命令确认安装。打开工作区，在右侧栏选择 **orca-session-enhance**。以后可运行 `orca plugin update zb4608656.session-organizer` 更新。

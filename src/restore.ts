@@ -66,6 +66,11 @@ const localHost = /[:：]\s*(?:本地(?: Mac| Windows| Linux)?|本机|Local(?: M
 const compact = (text: string) => text.toLowerCase().replace(/[\s-]/g, '')
 const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 200))
 
+function organizerButton(node: Node) {
+  return node.text === `button ${SESSIONS_PANEL_TITLE}` ||
+    node.text === `button Session Enhance for Orca: ${SESSIONS_PANEL_TITLE}`
+}
+
 // Drive only Orca's visible controls. All requests after the first snapshot stay in that window.
 export function desktopRestore(query: QueryOrca, signal: AbortSignal) {
   let windowId: string | undefined
@@ -94,7 +99,7 @@ export function desktopRestore(query: QueryOrca, signal: AbortSignal) {
   // Both the native sidebar and this plugin expose this navigation button independently of the app's language.
   async function sidebar() {
     const nodes = await read('--query', SESSIONS_PANEL_TITLE)
-    const organizer = only(nodes.filter((node) => node.text === `button ${SESSIONS_PANEL_TITLE}`))
+    const organizer = only(nodes.filter(organizerButton))
     const nav = organizer && parent(nodes, organizer)
     const area = nav && parent(nodes, nav)
     if (!nav || !area) throw new Error(`无法定位「${SESSIONS_PANEL_TITLE}」所在的右侧栏。`)
@@ -239,7 +244,7 @@ export function desktopRestore(query: QueryOrca, signal: AbortSignal) {
         if (clear) await click(clear)
       }
     }
-    const button = only((await subtree(nav)).filter((node) => node.text === `button ${SESSIONS_PANEL_TITLE}`))
+    const button = only((await subtree(nav)).filter(organizerButton))
     if (button) await click(button)
   }
   return { history, remoteHistory, chatTab, showOrganizer, get usedHistory() { return usedHistory } }

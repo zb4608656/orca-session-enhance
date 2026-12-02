@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "session-organizer",
   "name": "Session Enhance for Orca",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "按项目整理会话，在本机和已配对服务器之间同步项目、接续对话。",
   "repository": "https://github.com/zb4608656/orca-session-enhance",
   "license": "MIT",

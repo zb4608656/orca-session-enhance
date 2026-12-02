@@ -12,15 +12,16 @@ const hit = { sessionId: entry.sessionId, agent: 'codex', source: { presence: 'p
   structuredSession: { sessionId: chatId, workspaceId: 'notes' } }
 
 // A history row has both the ordinary restore button and alternatives which fork the conversation.
-function desktop(initiallyOpen: boolean, indexed = true) {
+function desktop(initiallyOpen: boolean, indexed = true, panelName = 'Session Enhance for Orca: orca-session-enhance') {
   const clicks: string[] = []
   let filter = '保留我的搜索'
   let historyVisible = false
   let open = initiallyOpen
   let stale = true
   let nativeTitle = entry.title
-  const nav = '2 container\n\t3 button 代理\n\t4 button orca-session-enhance'
-  const anchor = '1 container\n\t2 container\n\t\t4 button orca-session-enhance'
+  const otherPanel = 'button Another Plugin: orca-session-enhance'
+  const nav = `2 container\n\t3 button 代理\n\t4 button ${panelName}\n\t5 ${otherPanel}`
+  const anchor = `1 container\n\t2 container\n\t\t4 button ${panelName}\n\t\t5 ${otherPanel}`
   const snap = (treeText: string) => ({ snapshot: { window: { id: 88 }, treeText } })
   const query: QueryOrca = async (args) => {
     if (args[0] === 'search') return indexed ? { kind: 'results', hits: [{ ...hit, title: nativeTitle }] } : { kind: 'unavailable' }
@@ -93,7 +94,7 @@ for (const initiallyOpen of [true, false]) {
 }
 
 test('an unavailable index delegates to the original history action and never guesses terminal', async () => {
-  const ui = desktop(false, false)
+  const ui = desktop(false, false, 'orca-session-enhance')
   const host = mockHost({ results: hostResults([entry], workspaces, {}) })
   const worker = await mountWorker({ default: (api: OrcaWorkerApi) => activate(api, ui.query) }, { host })
   const row = (await worker.request('sessions.load')).rows[0]
