@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "session-organizer",
+  "name": "orca-session-enhance",
+  "version": "0.2.0",
+  "description": "按项目整理会话，在本机和已配对服务器之间同步项目、接续对话。",
+  "repository": "https://github.com/zb4608656/orca-session-enhance",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.260" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      { "id": "sessions", "title": "orca-session-enhance", "icon": "layers", "ui": "components", "entry": "src/panel.tsx" },
+      { "id": "project-order", "title": "项目排序", "icon": "folder", "ui": "html", "entry": "src/project-order.html" }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "history:read" },
+    { "kind": "agent:read" },
+    { "kind": "storage:own" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:launch" }
+  ]
+}
