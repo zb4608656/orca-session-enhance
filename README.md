@@ -1,13 +1,13 @@
-# orca-session-enhance
+# Session Enhance for Orca
 
 在 Orca 右侧栏按项目整理、置顶和归档会话，也可以把项目和对话同步到已配对的服务器，继续工作后再迁回本机。支持 Orca 1.4.260 及以上版本。
 
 ## 安装
 
-在 Orca 的 **设置 → 插件** 中开启插件功能，然后用这条命令安装 v0.2.0。
+在 Orca 的 **设置 → 插件** 中开启插件功能，然后用这条命令安装 v0.2.1。
 
 ```sh
-orca plugin install zb4608656/orca-session-enhance@v0.2.0
+orca plugin install zb4608656/orca-session-enhance@v0.2.1
 ```
 
 核对发布者 `zb4608656` 和权限，按照 Orca 返回的命令确认安装。打开工作区，在右侧栏选择 **orca-session-enhance**。以后可运行 `orca plugin update zb4608656.session-organizer` 更新。
@@ -16,7 +16,7 @@ orca plugin install zb4608656/orca-session-enhance@v0.2.0
 
 1. 打开 Orca 的 **设置 → 插件**，开启插件功能。
 2. 在 **⋯ → 开发文件夹…** 中添加此仓库的绝对路径。所选目录应直接包含 `orca-plugin.json`。
-3. 在 **orca-session-enhance** 的权限提示中确认并启用。打开一个工作区，在右侧栏点击插件的图层图标。
+3. 在 **Session Enhance for Orca** 的权限提示中确认并启用。打开工作区，在右侧栏点击 **orca-session-enhance** 的图层图标。
 
 也可以在此目录运行 `orca plugin dev load .`。首次加载时，Orca 会列出所需权限并给出带指纹的确认命令。启用后可用 `orca plugin open local.session-organizer --panel sessions` 打开面板。
 
